@@ -1,0 +1,49 @@
+# Every push to master runs this. When the version in NerveDeck/version.py has no release yet, it
+# runs CI, creates the tag v<version> and a GitHub release with the Remote Script zip
+# (nervedeck-ableton-<version>.zip, the NerveDeck/ folder), which the ableton plugin's setup
+# downloads. A push that doesn't bump the version only runs CI. Live has no add-on store.
+name: Release
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+concurrency: release
+
+jobs:
+  ci:
+    if: github.ref == 'refs/heads/master'
+    uses: ./.github/workflows/ci.yml
+
+  release:
+    needs: ci
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # tag and GitHub release
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+      published: ${{ steps.tag.outputs.published }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: version
+        run: echo "version=$(python3 -c 'import re; print(re.search(r"VERSION = \"([^\"]+)\"", open("NerveDeck/version.py").read()).group(1))')" >> "$GITHUB_OUTPUT"
+      - uses: actions/download-artifact@v4
+        with:
+          name: nervedeck-ableton-companion
+          path: dist
+      - name: Tag and GitHub release
+        id: tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          tag="v$VERSION"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo "::notice::$tag is already released; bump VERSION in NerveDeck/version.py to ship this push"
+            exit 0
+          fi
+          awk '/^## /{n++} n==1' CHANGELOG.md | tail -n +2 > notes.md
+          gh release create "$tag" "dist/nervedeck-ableton-$VERSION.zip" --target "$GITHUB_SHA" \
+            --title "NerveDeck Remote Script for Ableton Live $VERSION" --notes-file notes.md
+          echo "published=true" >> "$GITHUB_OUTPUT"
