@@ -1,7 +1,7 @@
 # NerveDeck Remote Script for Ableton Live
 
 A Remote Script (control surface script) for Ableton Live that lets the
-[NerveDeck](https://nervedeck.harshalkudale.com) Ableton Live plugin control Live through Live's
+[NerveDeck](https://github.com/NerveDeck/nervedeck) Ableton Live plugin control Live through Live's
 own Python API, instead of sending keyboard shortcuts. Turn a dial to set the tempo, a track's
 volume or a device parameter; press a key to play, record, launch a scene or toggle the
 metronome. Keys show Live's state as it changes.
@@ -57,3 +57,9 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). This is one of the
 [`ableton`](https://github.com/NerveDeck/nervedeck-plugins/tree/master/ableton) in nervedeck-plugins.
 
 Not affiliated with Ableton. Ableton and Ableton Live are trademarks of Ableton AG.
+
+## License
+
+GNU AGPL 3.0 or later, see [LICENSE](LICENSE) and [NOTICE.md](NOTICE.md) (versions released before were MIT).
+Contributions go under the [CLA](https://github.com/NerveDeck/.github/blob/master/CLA.md). "NerveDeck" is a
+trademark, see [TRADEMARKS](https://github.com/NerveDeck/.github/blob/master/TRADEMARKS.md).
