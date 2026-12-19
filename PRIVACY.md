@@ -13,5 +13,5 @@ The NerveDeck Remote Script for Ableton Live:
   names and values. That information goes no further than NerveDeck on the same computer.
 - **stores nothing**: no settings and no files of its own.
 
-For NerveDeck itself see the [NerveDeck privacy policy](https://nervedeck.harshalkudale.com/legal/privacy).
-Questions: support@harshalkudale.com.
+For NerveDeck itself see the [NerveDeck privacy policy](https://github.com/NerveDeck/nervedeck/blob/master/app/src/legal/privacy.md).
+Questions: open an issue at https://github.com/NerveDeck/nervedeck-ableton-companion/issues.
