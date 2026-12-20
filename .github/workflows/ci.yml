@@ -24,8 +24,8 @@ jobs:
   lint:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.11"
       - run: pip install ruff==0.17.5
@@ -47,8 +47,8 @@ jobs:
           - { os: macos-latest, python: "3.11" }
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: ${{ matrix.python }}
       - run: pip install pytest
@@ -60,18 +60,18 @@ jobs:
     needs: lint
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       # The NerveDeck `ableton` plugin, built from source, so the end-to-end test drives the real thing.
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           repository: NerveDeck/nervedeck-plugins
           ref: ${{ inputs.plugins_ref || 'master' }}
           path: nervedeck-plugins
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           repository: NerveDeck/nervedeck-sdk
           path: nervedeck-sdk
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.11"
       - run: pip install pytest
@@ -94,14 +94,14 @@ jobs:
     needs: [test, e2e]
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Zip the Remote Script folder
         run: |
           version=$(python3 -c 'import re; print(re.search(r"VERSION = \"([^\"]+)\"", open("NerveDeck/version.py").read()).group(1))')
           mkdir -p dist
           zip -r -X "dist/nervedeck-ableton-$version.zip" NerveDeck -x '*/__pycache__/*' '*.pyc'
           unzip -l "dist/nervedeck-ableton-$version.zip"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: nervedeck-ableton-companion
           path: dist/nervedeck-ableton-*.zip
